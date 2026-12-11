@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "presets": [
+  {
+   "id": "everything",
+   "name": "Everything",
+   "description": "",
+   "builtin": true,
+   "include": [],
+   "exclude": []
+  },
+  {
+   "id": "no-drums",
+   "name": "No drums",
+   "description": "Every melodic sound.",
+   "builtin": true,
+   "include": [],
+   "exclude": [
+    {
+     "group_id": null,
+     "is_drum": true,
+     "drum_note": null,
+     "instrument_key": null,
+     "point_id": null,
+     "near": null
+    }
+   ]
+  },
+  {
+   "id": "bass-and-kicks",
+   "name": "Bass and kicks",
+   "description": "",
+   "builtin": true,
+   "include": [
+    {
+     "group_id": [
+      8
+     ],
+     "is_drum": null,
+     "drum_note": null,
+     "instrument_key": null,
+     "point_id": null,
+     "near": null
+    },
+    {
+     "group_id": null,
+     "is_drum": true,
+     "drum_note": [
+      36
+     ],
+     "instrument_key": null,
+     "point_id": null,
+     "near": null
+    }
+   ],
+   "exclude": [
+    {
+     "group_id": [
+      8
+     ],
+     "is_drum": null,
+     "drum_note": null,
+     "instrument_key": [
+      "gm:33"
+     ],
+     "point_id": null,
+     "near": null
+    }
+   ]
+  },
+  {
+   "id": "near-violin",
+   "name": "Near a violin",
+   "description": "",
+   "builtin": false,
+   "include": [
+    {
+     "group_id": null,
+     "is_drum": null,
+     "drum_note": null,
+     "instrument_key": null,
+     "point_id": null,
+     "near": {
+      "seeds": [
+       "26cd36f37c4a46f5"
+      ],
+      "max_cost": null,
+      "count": 10
+     }
+    },
+    {
+     "group_id": null,
+     "is_drum": null,
+     "drum_note": null,
+     "instrument_key": [
+      "gm:73"
+     ],
+     "point_id": null,
+     "near": {
+      "seeds": [
+       "a93b83e0f2693c4b"
+      ],
+      "max_cost": 2.5,
+      "count": null
+     }
+    }
+   ],
+   "exclude": [
+    {
+     "group_id": null,
+     "is_drum": null,
+     "drum_note": null,
+     "instrument_key": null,
+     "point_id": [
+      "2bddabc82a0b5e9e"
+     ],
+     "near": null
+    }
+   ]
+  }
+ ]
+}

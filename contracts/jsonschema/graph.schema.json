@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "GraphFiles": {
+      "additionalProperties": false,
+      "description": "Raw little-endian files, relative to the manifest's folder.",
+      "properties": {
+        "dcos": {
+          "default": "dcos.bin",
+          "description": "float32 [nnz]: cosine distance of each edge.",
+          "type": "string"
+        },
+        "indices": {
+          "default": "indices.bin",
+          "description": "int32 [nnz]: neighbour ids; each row sorted by dcos, then id.",
+          "type": "string"
+        },
+        "offsets": {
+          "default": "offsets.bin",
+          "description": "int32 [n+1]: row i is indices[offsets[i]:offsets[i+1]].",
+          "type": "string"
+        },
+        "sigma": {
+          "default": "sigma.bin",
+          "description": "float32 [n]: local scale, from the k0-th directed neighbour.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "offsets",
+        "indices",
+        "dcos",
+        "sigma"
+      ],
+      "title": "GraphFiles",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The graph manifest.",
+  "properties": {
+    "export_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Set by the exporter, same value as index.json; None outside an export."
+    },
+    "files": {
+      "$ref": "#/$defs/GraphFiles"
+    },
+    "k": {
+      "description": "Neighbours per node before symmetrising.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "k0": {
+      "description": "Neighbour rank that sets sigma.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "layer": {
+      "description": "Decoder layer whose states built the graph.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "layers": {
+      "description": "Every layer combined, including `layer`; empty = only `layer`.",
+      "items": {
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "metric": {
+      "const": "cosine",
+      "default": "cosine",
+      "type": "string"
+    },
+    "n": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "nnz": {
+      "description": "Stored directed entries (each undirected edge appears twice).",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Which state per note, e.g. \"A\" or \"B\"; None = unstated."
+    },
+    "symmetrized": {
+      "const": true,
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "n",
+    "k",
+    "k0",
+    "nnz",
+    "layer",
+    "layers",
+    "state",
+    "export_id",
+    "metric",
+    "symmetrized",
+    "files"
+  ],
+  "title": "GraphManifest",
+  "type": "object"
+}

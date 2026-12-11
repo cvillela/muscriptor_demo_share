@@ -1,0 +1,17 @@
+// The demo's Cloudflare Worker: the built page from dist/ as static assets, and the private R2
+// bucket served at /data/* through a binding (no public bucket URL, no keys). Deploy:
+//   VITE_EXPORT_BASE=/data npm run build && npx wrangler deploy
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "muscriptor-demo",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/data/*"]
+  },
+  "r2_buckets": [{ "binding": "DATA", "bucket_name": "muscriptor-demo" }],
+  "observability": { "enabled": true }
+}

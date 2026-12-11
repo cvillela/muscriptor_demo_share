@@ -1,0 +1,9 @@
+{
+ "format": "fixture: wav pcm16 mono 44.1k",
+ "url_template": "samples/{point_id}/{pitch}.wav",
+ "pack": {
+  "url_template": "packs/{point_id}.bin",
+  "index_url_template": "packs/{point_id}.json"
+ },
+ "calibration_url": "samples/calibration.wav"
+}

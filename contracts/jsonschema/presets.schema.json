@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "FilterSet": {
+      "additionalProperties": false,
+      "description": "One positive (include) or negative (exclude) filter. Unset (null) fields do not filter.",
+      "properties": {
+        "drum_note": {
+          "anyOf": [
+            {
+              "items": {
+                "maximum": 127,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "items": {
+                "maximum": 36,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dataset group ids (points)."
+        },
+        "instrument_key": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "is_drum": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "near": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Near"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "point_id": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "group_id",
+        "is_drum",
+        "drum_note",
+        "instrument_key",
+        "point_id",
+        "near"
+      ],
+      "title": "FilterSet",
+      "type": "object"
+    },
+    "Near": {
+      "additionalProperties": false,
+      "description": "Points close to the seeds in the navigation graph (heat-kernel path cost).",
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Keep the `count` cheapest points."
+        },
+        "max_cost": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Keep points within this path cost of a seed."
+        },
+        "seeds": {
+          "description": "point_id of each seed.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seeds",
+        "max_cost",
+        "count"
+      ],
+      "title": "Near",
+      "type": "object"
+    },
+    "Preset": {
+      "additionalProperties": false,
+      "description": "Points = (any include, or everything when include is empty) minus (any exclude).",
+      "properties": {
+        "builtin": {
+          "type": "boolean"
+        },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
+        "exclude": {
+          "description": "ORed.",
+          "items": {
+            "$ref": "#/$defs/FilterSet"
+          },
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "type": "string"
+        },
+        "include": {
+          "description": "ORed; empty = every point.",
+          "items": {
+            "$ref": "#/$defs/FilterSet"
+          },
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "builtin",
+        "include",
+        "exclude"
+      ],
+      "title": "Preset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A list of presets (built-in ones ship as a file; user ones are saved in the same shape).",
+  "properties": {
+    "presets": {
+      "items": {
+        "$ref": "#/$defs/Preset"
+      },
+      "type": "array"
+    },
+    "version": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "presets"
+  ],
+  "title": "PresetLibrary",
+  "type": "object"
+}
