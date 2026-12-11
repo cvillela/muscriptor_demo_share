@@ -1,0 +1,18 @@
+{
+  "export_id": null,
+  "files": {
+    "dcos": "dcos.bin",
+    "indices": "indices.bin",
+    "offsets": "offsets.bin",
+    "sigma": "sigma.bin"
+  },
+  "k": 20,
+  "k0": 15,
+  "layer": 0,
+  "layers": [],
+  "metric": "cosine",
+  "n": 601,
+  "nnz": 17432,
+  "state": null,
+  "symmetrized": true
+}

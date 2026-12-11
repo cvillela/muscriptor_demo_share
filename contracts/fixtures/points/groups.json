@@ -1,0 +1,26 @@
+[
+ {
+  "id": 0,
+  "name": "acoustic piano"
+ },
+ {
+  "id": 8,
+  "name": "electric bass"
+ },
+ {
+  "id": 9,
+  "name": "violin"
+ },
+ {
+  "id": 31,
+  "name": "flutes"
+ },
+ {
+  "id": 32,
+  "name": "synth lead"
+ },
+ {
+  "id": 36,
+  "name": "drums"
+ }
+]

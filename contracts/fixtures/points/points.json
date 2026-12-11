@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "export_id": "fixture-export-1",
+ "n": 48,
+ "columns": {
+  "group_id": {
+   "file": "group_id.bin",
+   "dtype": "uint8",
+   "shape": [
+    48
+   ]
+  },
+  "is_drum": {
+   "file": "is_drum.bin",
+   "dtype": "uint8",
+   "shape": [
+    48
+   ]
+  },
+  "home_pitch": {
+   "file": "home_pitch.bin",
+   "dtype": "uint8",
+   "shape": [
+    48
+   ]
+  },
+  "range_low": {
+   "file": "range_low.bin",
+   "dtype": "uint8",
+   "shape": [
+    48
+   ]
+  },
+  "range_high": {
+   "file": "range_high.bin",
+   "dtype": "uint8",
+   "shape": [
+    48
+   ]
+  },
+  "drum_note": {
+   "file": "drum_note.bin",
+   "dtype": "uint8",
+   "shape": [
+    48
+   ]
+  },
+  "instrument": {
+   "file": "instrument.bin",
+   "dtype": "uint16",
+   "shape": [
+    48
+   ]
+  }
+ },
+ "maps": {
+  "example_l6_2d": {
+   "layer": 6,
+   "layers": [
+    6
+   ],
+   "state": "A",
+   "dims": 2,
+   "file": "map_example_l6_2d.bin",
+   "label": "Example layer 6, 2D (fixture)"
+  },
+  "example_l6_3d": {
+   "layer": 6,
+   "layers": [
+    6
+   ],
+   "state": "A",
+   "dims": 3,
+   "file": "map_example_l6_3d.bin",
+   "label": "Example layer 6, 3D (fixture)"
+  }
+ },
+ "strings": {
+  "point_id": "point_id.json",
+  "instruments": "instruments.json",
+  "groups": "groups.json"
+ }
+}

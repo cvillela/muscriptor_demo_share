@@ -1,0 +1,54 @@
+/* Shared controls. Tokens live in app/app.css. */
+button, select, input { font: inherit; color: var(--ink) }
+button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px }
+
+.pill { height: 30px; padding: 0 12px; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass);
+  backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap }
+.pill[aria-pressed="true"], .pill.on { background: var(--green); color: var(--on-green); border-color: var(--green) }
+.pill.small { height: 26px; font-size: 12.5px }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--glass); height: 30px; font-size: 13px }
+.seg button { border: 0; background: none; padding: 0 11px; color: var(--muted) }
+.seg button.on { background: var(--green); color: var(--on-green) }
+.seg.small { height: 28px }
+
+.dd { position: relative; display: inline-flex }
+.dd > button { height: 30px; padding: 0 11px 0 13px; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass);
+  backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap }
+.dd .k { color: var(--muted) }
+.dd > button svg { color: var(--muted); transition: transform .15s } .dd.open > button svg { transform: rotate(180deg) }
+.dd.open > button { border-color: rgba(232, 236, 241, .3) }
+.menu { position: fixed; padding: 5px; margin: 0; border: 1px solid rgba(232, 236, 241, .16); border-radius: 10px; z-index: 60; max-height: 60vh; overflow: auto;
+  background: rgba(17, 20, 27, .96); backdrop-filter: blur(14px); box-shadow: 0 12px 30px rgba(0, 0, 0, .45); list-style: none;
+  scrollbar-width: thin; scrollbar-color: #2a303a transparent; font-family: var(--font) }
+.menu li { display: grid; grid-template-columns: 22px 1fr 14px; align-items: center; gap: 8px; padding: 6px 9px 6px 7px; border-radius: 6px;
+  font-size: 12.5px; white-space: nowrap; cursor: pointer; color: var(--ink) }
+.menu li small { display: block; color: var(--muted); font-size: 11px }
+.menu li:hover, .menu li:focus-visible { background: rgba(232, 236, 241, .07) }
+.menu li .tick { color: transparent } .menu li[aria-selected="true"] .tick { color: var(--green) }
+.menu .sw { width: 18px; height: 12px; border-radius: 3px; display: block }
+
+.info { position: relative; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line);
+  color: var(--muted); font-size: 10.5px; font-style: normal; cursor: help; margin-left: 5px; vertical-align: 1px }
+.info .tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: 250px; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid rgba(232, 236, 241, .16); background: rgba(17, 20, 27, .96); color: var(--ink); font-size: 12.5px; line-height: 1.4;
+  text-align: left; visibility: hidden; opacity: 0; transition: opacity .12s; z-index: 70; pointer-events: none }
+.info:hover .tip, .info:focus .tip { visibility: visible; opacity: 1 }
+@media (prefers-reduced-motion: reduce) { .dd > button svg, .info .tip { transition: none } }
+
+.gsel { position: relative; display: inline-flex }
+.gsel > button { height: 28px; min-width: 150px; max-width: 420px; padding: 0 10px 0 12px; font-size: 13px; border: 1px solid var(--line); border-radius: 8px;
+  background: rgba(11, 13, 18, .5); display: inline-flex; align-items: center; gap: 8px }
+.gsel > button b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.gpop { position: fixed; z-index: 60; width: 320px; border: 1px solid rgba(232, 236, 241, .16); border-radius: 10px; background: rgba(17, 20, 27, .97);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45); padding: 6px; font-family: var(--font); color: var(--ink) }
+.gpop input[type=search] { width: 100%; height: 30px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255, 255, 255, .04); padding: 0 10px; font-size: 13px; outline: none }
+.gpop input[type=search]:focus { border-color: var(--green) }
+.gpop ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 240px; overflow: auto; scrollbar-width: thin; scrollbar-color: #2a303a transparent }
+.gpop li { display: flex; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 6px; font-size: 13px; cursor: pointer }
+.gpop li:hover, .gpop li:focus-visible { background: rgba(232, 236, 241, .07) }
+.gpop li .cb { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #4a525e; display: grid; place-items: center; font-size: 10px; color: var(--on-green) }
+.gpop li.on .cb { background: var(--green); border-color: var(--green) }
+.gpop .foot { display: flex; justify-content: space-between; padding: 6px 4px 2px; border-top: 1px solid var(--line); margin-top: 6px; font-size: 12px; color: var(--muted) }
+.gpop .foot button { background: none; border: 0; color: var(--green); font-size: 12px }

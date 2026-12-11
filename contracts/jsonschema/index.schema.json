@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "ExportFile": {
+      "additionalProperties": false,
+      "description": "One file of the export, relative to index.json's folder.",
+      "properties": {
+        "bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Relative path, '/' separators.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "title": "ExportFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Every file of one export, with hashes. The points and graph manifests carry the same export_id.",
+  "properties": {
+    "created": {
+      "description": "ISO 8601, UTC.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "export_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/ExportFile"
+      },
+      "type": "array"
+    },
+    "versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "e.g. {\"contracts\": \"1\", \"muscriptor\": \"0.4.0\", \"git\": \"<sha>\"}.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "export_id",
+    "created",
+    "versions",
+    "files"
+  ],
+  "title": "ExportIndex",
+  "type": "object"
+}

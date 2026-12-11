@@ -1,0 +1,90 @@
+{
+ "export_id": "fixture-export-1",
+ "created": "2026-12-10T00:00:00Z",
+ "versions": {
+  "contracts": "1",
+  "muscriptor": "0.4.0"
+ },
+ "files": [
+  {
+   "path": "points/drum_note.bin",
+   "sha256": "d08a3dbfa587229f53b55f27ec93750ac5d042e40c7f138ced3c73883e168e32",
+   "bytes": 48
+  },
+  {
+   "path": "points/group_id.bin",
+   "sha256": "31fc585c6e27bc0b25b82abbcb35f5e8ae2f0ecbadd38a93f9d89ed02067732f",
+   "bytes": 48
+  },
+  {
+   "path": "points/groups.json",
+   "sha256": "0cf31a474d55d7dfbe3685ddabca253c961a846ca83c22ed4b893f18afa698a5",
+   "bytes": 246
+  },
+  {
+   "path": "points/home_pitch.bin",
+   "sha256": "a0cb545444997f01b887a057a7b143bd1e649dd04d47fe36f07f5f56ce1d530e",
+   "bytes": 48
+  },
+  {
+   "path": "points/instrument.bin",
+   "sha256": "f52401b4e71ab58921c883fb70025d803e008f70cd62c9573d87311219a8dd11",
+   "bytes": 96
+  },
+  {
+   "path": "points/instruments.json",
+   "sha256": "ebd2430c1690a058cb25d9ffc4630283bd80d4b9b2e4f38957e2f052d9fc7ea5",
+   "bytes": 113
+  },
+  {
+   "path": "points/is_drum.bin",
+   "sha256": "30ac77858ff9f4334e8277a1ab22972d77609aad42f97b8cf36fd267402d2a84",
+   "bytes": 48
+  },
+  {
+   "path": "points/map_example_l6_2d.bin",
+   "sha256": "cc2f08917a10fd3d937bbb00c70720c5b338f6004be76b9080d861ad4b7a432a",
+   "bytes": 384
+  },
+  {
+   "path": "points/map_example_l6_3d.bin",
+   "sha256": "de004a0a6b87db0e2daaa68eb375631c5916e6020134da1a83fb712cd985526b",
+   "bytes": 576
+  },
+  {
+   "path": "points/point_id.json",
+   "sha256": "aaa7ad55ac64b6339b3578141561ac9c2ecba71aa0311f09d841fdaf30bec7f1",
+   "bytes": 1011
+  },
+  {
+   "path": "points/points.json",
+   "sha256": "d6180661612140d0265b38b404841bfdf9f2cc21d1fcac661021cb2043e7d93c",
+   "bytes": 1243
+  },
+  {
+   "path": "points/range_high.bin",
+   "sha256": "3effc92fc648616d0bb6a134b15c7771eecad7c06f98fee5c2065098c16cbc06",
+   "bytes": 48
+  },
+  {
+   "path": "points/range_low.bin",
+   "sha256": "ee8608e9607f7ceaa75b08122740d4a4a4e8d93b23dabe766f8a44b3dbd89228",
+   "bytes": 48
+  },
+  {
+   "path": "presets.json",
+   "sha256": "5b2320719f2dbe5acf36f8ab90d3b58c4aa35b198eac60fdf0278acad1615082",
+   "bytes": 1978
+  },
+  {
+   "path": "samples.json",
+   "sha256": "9c23ac42a2dfce4a3d041a404c094b006a0805ab26d94f1fd31b75cfbe768bdd",
+   "bytes": 250
+  },
+  {
+   "path": "song.json",
+   "sha256": "854f73643ddcc99edfb8bbbd653421c41499da6321edac666cf4f893101b7a55",
+   "bytes": 2765
+  }
+ ]
+}
